@@ -1,0 +1,26 @@
+Starting Ensemble Inference...
+
+Processing Model: best_model.pth
+  ✅ Finished TTA for best_model.pth     
+
+Processing Model: best_model_v3.pth
+  ✅ Finished TTA for best_model_v3.pth     
+
+Processing Model: best_model_v4.pth
+  ✅ Finished TTA for best_model_v4.pth     
+
+✅ ensemble_submission.csv saved! (Averaged 3 models)
+Total Inference Time: 16.1 mins
+
+Ensemble Class Distribution:
+label
+ship          915
+frog          894
+horse         864
+deer          850
+truck         798
+dog           774
+cat           671
+automobile    647
+airplane      613
+bird          574

@@ -1,0 +1,79 @@
+GPUs: 2
+  GPU 0: Tesla T4
+  GPU 1: Tesla T4
+
+Batch    : 128 (combined→256/step)
+Epochs   : 100 | SWA from 60
+Pseudo   : Soft Labels, temp=1.5, 15 passes
+TTA      : 50 passes
+Est.time : 217 min (3.6 hrs)
+
+Loading data ...
+Train: 27,930  Val: 1,470  Test: 7,600
+
+Building model ...
+  ✅ Loaded checkpoint: [original checkpoint path redacted]
+  DataParallel across 2 GPUs
+
+  Ep   Phase      CE     JSD      F1     Acc        LR   Time
+─────────────────────────────────────────────────────────────────
+
+Generating SOFT pseudo-labels (15 TTA passes, temp=1.5) ...
+  ⚠️  0 samples at conf>0.85, falling back to top-40% by confidence
+  Fallback threshold: 0.5041
+
+  Accepted: 3041/7600 (40.0%) test samples
+  Class distribution (Hard Argmax approximation): {'ship': 644, 'truck': 522, 'frog': 501, 'horse': 478, 'automobile': 385, 'deer': 168, 'airplane': 142, 'bird': 107, 'dog': 54, 'cat': 40}
+  >> Phase 2 loader: 30,971 samples (Soft Target Mode ON)
+   1 SOFT_KD  1.5766  0.0198  0.8938  93.54%  0.005000   235s ★
+   2 SOFT_KD  1.5667  0.0187  0.9261  93.88%  0.005000   100s ★
+   3 SOFT_KD  1.5403  0.0181  0.9209  93.27%  0.004980    99s
+   4 SOFT_KD  1.5454  0.0194  0.8838  91.97%  0.004921   100s
+   5 SOFT_KD  1.5595  0.0176  0.9247  93.61%  0.004824   100s
+  10 SOFT_KD  1.5429  0.0176  0.9220  93.61%  0.003840   100s
+  20 SOFT_KD  1.5221  0.0184  0.9522  94.63%  0.000907   100s ★
+  30 SOFT_KD  1.5104  0.0189  0.9242  92.86%  0.004824   100s
+  40 SOFT_KD  1.5280  0.0177  0.9329  94.01%  0.002344   101s
+  50 SOFT_KD  1.5203  0.0178  0.9507  95.51%  0.000080   101s
+  60 SOFT_KD  1.5411  0.0180  0.8939  92.93%  0.004018   101s
+  70 SOFT_KD  1.4623  0.0194  0.9279  94.69%  0.001000   101s
+  80 SOFT_KD  1.4837  0.0187  0.9082  94.90%  0.001000   101s
+  90 SOFT_KD  1.5006  0.0182  0.9307  95.10%  0.001000   102s
+ 100 SOFT_KD  1.4830  0.0188  0.9113  94.69%  0.001000   102s
+
+Training done in 2.86 hrs  |  Best val F1: 0.9551
+
+Updating SWA BN stats ...
+SWA F1: 0.9192 | Best epoch F1: 0.9551
+Using best checkpoint (F1=0.9551).
+
+Running TTA inference (50 passes) ...
+    TTA 50/50
+
+✅  submission.csv saved  (7,600 rows)
+ id      label
+  1        cat
+  2 automobile
+  3        dog
+  4       frog
+  5        dog
+  6       bird
+  7       frog
+  8       bird
+  9        dog
+ 10       bird
+
+Class distribution:
+label
+dog           889
+ship          865
+frog          851
+deer          846
+horse         823
+truck         733
+cat           684
+automobile    669
+airplane      647
+bird          593
+
+Total time: 2.98 hrs
