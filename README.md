@@ -1,6 +1,6 @@
 # ShiftGuard-10 | Robust image classification
 
-**EE708 course project · IIT Kanpur · 
+EE708 course project · IIT Kanpur · 
 
 A PyTorch image-classification pipeline designed for severe class imbalance and distribution shift. The project uses WideResNet-28-10, corruption-aware augmentation, consistency regularization, iterative pseudo-labeling and test-time ensembling.
 
